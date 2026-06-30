@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AICRM — Smart Inbox (Mockup)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode:'class',
+    theme:{extend:{
+      fontFamily:{prompt:['Prompt','sans-serif']},
+      colors:{brand:{50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d'},lime:{400:'#a3e635',500:'#84cc16'}}
+    }}
+  }
+</script>
+<style>
+  body{font-family:'Prompt',sans-serif}
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;pointer-events:none}
+  .glass{background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6)}
+  .dark .glass{background:rgba(16,32,24,.55);border:1px solid rgba(74,222,128,.18)}
+  .glass-strong{background:rgba(255,255,255,.8);backdrop-filter:blur(22px)}
+  .dark .glass-strong{background:rgba(12,26,20,.85)}
+  ::-webkit-scrollbar{width:7px;height:7px}
+  ::-webkit-scrollbar-thumb{background:#86efac;border-radius:10px}
+  .dark ::-webkit-scrollbar-thumb{background:#166534}
+  .conv.active{background:linear-gradient(90deg,rgba(34,197,94,.16),transparent);border-left:3px solid #22c55e}
+  .bubble-in{background:rgba(255,255,255,.85)}
+  .dark .bubble-in{background:rgba(30,48,38,.85)}
+</style>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-green-50 to-lime-100 dark:from-[#08130d] dark:via-[#0a1a12] dark:to-[#0d2018] h-screen overflow-hidden text-slate-700 dark:text-slate-200 transition-colors duration-500">
+
+<div class="blob" style="width:460px;height:460px;background:radial-gradient(circle,#4ade80,#16a34a);top:-130px;right:-90px"></div>
+<div class="blob" style="width:400px;height:400px;background:radial-gradient(circle,#a3e635,#22c55e);bottom:-150px;left:-110px;opacity:.35"></div>
+
+<div class="relative z-10 flex h-screen">
+
+  <!-- ICON RAIL -->
+  <nav class="hidden md:flex flex-col items-center gap-2 w-16 py-4 glass-strong border-r border-white/40 dark:border-emerald-900/40">
+    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center shadow-lg shadow-brand-500/30 mb-2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11Z"/></svg>
+    </div>
+    <a href="mockup-dashboard.html" class="w-11 h-11 grid place-items-center rounded-xl hover:bg-white/50 dark:hover:bg-emerald-900/30" title="Dashboard">📊</a>
+    <a href="#" class="w-11 h-11 grid place-items-center rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600" title="Smart Inbox">💬</a>
+    <a href="#" class="w-11 h-11 grid place-items-center rounded-xl hover:bg-white/50 dark:hover:bg-emerald-900/30" title="Customers">👥</a>
+    <a href="#" class="w-11 h-11 grid place-items-center rounded-xl hover:bg-white/50 dark:hover:bg-emerald-900/30" title="Tickets">🎫</a>
+    <a href="#" class="w-11 h-11 grid place-items-center rounded-xl hover:bg-white/50 dark:hover:bg-emerald-900/30" title="Sales">💼</a>
+    <a href="#" class="w-11 h-11 grid place-items-center rounded-xl hover:bg-white/50 dark:hover:bg-emerald-900/30" title="Reports">📈</a>
+    <button id="themeBtn" class="mt-auto w-11 h-11 grid place-items-center rounded-xl glass" title="สลับโหมด">🌙</button>
+  </nav>
+
+  <!-- CONVERSATION LIST -->
+  <aside class="w-full sm:w-80 shrink-0 flex flex-col glass-strong border-r border-white/40 dark:border-emerald-900/40">
+    <div class="p-4 border-b border-white/40 dark:border-emerald-900/30">
+      <div class="flex items-center justify-between mb-3">
+        <h1 class="font-700 text-lg text-slate-800 dark:text-white">Smart Inbox</h1>
+        <span class="text-xs glass px-2 py-1 rounded-full">รอตอบ <b class="text-brand-600">8</b></span>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-full px-3 py-2 text-sm">
+        <span>🔍</span><input class="bg-transparent outline-none w-full placeholder:text-slate-400" placeholder="ค้นหาการสนทนา...">
+      </div>
+      <!-- channel filter chips -->
+      <div class="flex gap-1.5 mt-3 text-xs overflow-x-auto pb-1">
+        <button class="px-2.5 py-1 rounded-full bg-brand-500 text-white whitespace-nowrap">ทั้งหมด</button>
+        <button class="px-2.5 py-1 rounded-full glass whitespace-nowrap">🟢 LINE OA</button>
+        <button class="px-2.5 py-1 rounded-full glass whitespace-nowrap">👥 LINE Group</button>
+        <button class="px-2.5 py-1 rounded-full glass whitespace-nowrap">✉️ Email</button>
+        <button class="px-2.5 py-1 rounded-full glass whitespace-nowrap">💻 Web</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto">
+      <!-- active conversation -->
+      <div class="conv active flex gap-3 p-3 cursor-pointer">
+        <div class="relative shrink-0">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center text-white font-600">บ</div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-green-500 border-2 border-white dark:border-emerald-950 grid place-items-center text-[8px]">L</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between"><span class="font-600 truncate">ร้านบุญมาการช่าง</span><span class="text-[10px] text-slate-400">2 นาที</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">โปรแกรมเปิดไม่ได้ค่ะ ขึ้น error...</p>
+          <div class="flex gap-1 mt-1">
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-600">🔥 ด่วน</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-600">SLA 4 นาที</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- other conversations -->
+      <div class="conv flex gap-3 p-3 cursor-pointer hover:bg-white/40 dark:hover:bg-emerald-900/20">
+        <div class="relative shrink-0"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-lime-400 to-brand-500 grid place-items-center text-white font-600">ส</div><span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-green-500 border-2 border-white dark:border-emerald-950 grid place-items-center text-[8px]">L</span></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between"><span class="font-600 truncate">คุณสมหญิง (POS)</span><span class="text-[10px] text-slate-400">15 นาที</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">ขอใบเสนอราคา 3 เครื่องนะคะ</p>
+          <div class="flex gap-1 mt-1"><span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-100 dark:bg-brand-900/40 text-brand-600">💼 Sales</span></div>
+        </div>
+      </div>
+
+      <div class="conv flex gap-3 p-3 cursor-pointer hover:bg-white/40 dark:hover:bg-emerald-900/20">
+        <div class="relative shrink-0"><div class="w-11 h-11 rounded-full bg-emerald-200 dark:bg-emerald-800 grid place-items-center font-600 text-brand-700 dark:text-brand-200">👥</div><span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-teal-500 border-2 border-white dark:border-emerald-950 grid place-items-center text-[8px]">G</span></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between"><span class="font-600 truncate">กลุ่มซัพพอร์ต ERP</span><span class="text-[10px] text-slate-400">32 นาที</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">คุณวีระ: รบกวนเช็คใบกำกับภาษีด้วย</p>
+        </div>
+      </div>
+
+      <div class="conv flex gap-3 p-3 cursor-pointer hover:bg-white/40 dark:hover:bg-emerald-900/20">
+        <div class="relative shrink-0"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-300 to-brand-500 grid place-items-center text-white font-600">ไ</div><span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-slate-300 border-2 border-white dark:border-emerald-950 grid place-items-center text-[8px]">✉</span></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between"><span class="font-600 truncate">บ. ไทยพัฒนา</span><span class="text-[10px] text-slate-400">1 ชม.</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">เรื่อง: ต่อสัญญา MA ประจำปี</p>
+          <div class="flex gap-1 mt-1"><span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-600">SLA 48 นาที</span></div>
+        </div>
+      </div>
+
+      <div class="conv flex gap-3 p-3 cursor-pointer hover:bg-white/40 dark:hover:bg-emerald-900/20 opacity-70">
+        <div class="relative shrink-0"><div class="w-11 h-11 rounded-full bg-gradient-to-br from-lime-300 to-lime-500 grid place-items-center text-white font-600">น</div><span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-indigo-400 border-2 border-white dark:border-emerald-950 grid place-items-center text-[8px]">W</span></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between"><span class="font-600 truncate">นพดล (เว็บแชต)</span><span class="text-[10px] text-slate-400">3 ชม.</span></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">ขอบคุณครับ ปิดเคสได้เลย ✓</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHAT WINDOW -->
+  <main class="hidden md:flex flex-col flex-1 min-w-0">
+    <!-- chat header -->
+    <header class="glass-strong border-b border-white/40 dark:border-emerald-900/40 px-5 py-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center text-white font-600">บ</div>
+      <div>
+        <div class="font-600 text-slate-800 dark:text-white leading-none">ร้านบุญมาการช่าง</div>
+        <div class="text-[11px] text-slate-400 mt-1">🟢 LINE OA · กำลังพิมพ์...</div>
+      </div>
+      <div class="ml-auto flex items-center gap-2 text-sm">
+        <span class="px-2.5 py-1.5 rounded-lg bg-rose-100 dark:bg-rose-900/30 text-rose-600 text-xs font-500">⏱️ SLA เหลือ 4 นาที</span>
+        <button class="px-3 py-1.5 rounded-lg glass text-xs font-500">🎫 เปิดเคส</button>
+        <button class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-xs font-500">✓ ปิดเคส</button>
+      </div>
+    </header>
+
+    <!-- messages -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-3" id="msgs">
+      <div class="text-center"><span class="text-[11px] text-slate-400 glass px-3 py-1 rounded-full">วันนี้ 09:38 น.</span></div>
+
+      <div class="flex gap-2 max-w-[75%]">
+        <div class="w-8 h-8 rounded-full bg-brand-200 dark:bg-brand-800 grid place-items-center text-xs shrink-0">บ</div>
+        <div class="bubble-in rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm shadow-sm">สวัสดีค่ะ โปรแกรมบัญชีเปิดไม่ได้เลย ขึ้น error ตัวแดงๆ ค่ะ 😣</div>
+      </div>
+      <div class="flex gap-2 max-w-[75%]">
+        <div class="w-8 h-8 rounded-full bg-brand-200 dark:bg-brand-800 grid place-items-center text-xs shrink-0">บ</div>
+        <div class="bubble-in rounded-2xl rounded-tl-sm p-1.5 shadow-sm">
+          <div class="w-44 h-28 rounded-xl bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 grid place-items-center text-xs text-slate-500">🖼️ error_screenshot.png</div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 max-w-[75%] ml-auto flex-row-reverse">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center text-xs text-white shrink-0">ป</div>
+        <div class="bg-gradient-to-br from-brand-500 to-brand-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-md">รับทราบครับ รบกวนแจ้งเลขที่ใบอนุญาตหน่อยครับ เดี๋ยวผมเช็คให้ทันที 🙏</div>
+      </div>
+
+      <div class="flex gap-2 max-w-[75%]">
+        <div class="w-8 h-8 rounded-full bg-brand-200 dark:bg-brand-800 grid place-items-center text-xs shrink-0">บ</div>
+        <div class="bubble-in rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm shadow-sm">LIC-2569-00842 ค่ะ ใช้มา 2 ปีแล้ว ไม่เคยเป็นแบบนี้เลย</div>
+      </div>
+    </div>
+
+    <!-- composer with AI suggested reply -->
+    <div class="p-4 border-t border-white/40 dark:border-emerald-900/40">
+      <div class="glass rounded-xl p-3 mb-2.5 flex items-start gap-2">
+        <span class="w-7 h-7 grid place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 text-white text-sm shrink-0">🤖</span>
+        <div class="flex-1 min-w-0">
+          <div class="text-[11px] text-brand-600 dark:text-brand-300 font-500 mb-0.5">AI แนะนำคำตอบ · อ้างอิง KB #102</div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">"จากเลขใบอนุญาต LIC-2569-00842 พบว่าหมดอายุ license วันที่ 28 มิ.ย. ครับ รบกวนต่ออายุที่เมนู ตั้งค่า › License แล้วรีสตาร์ทโปรแกรม 1 ครั้ง ปัญหาจะหายครับ"</p>
+          <div class="flex gap-2 mt-2">
+            <button class="px-3 py-1 rounded-lg bg-brand-500 text-white text-xs font-500">✓ ใช้คำตอบนี้</button>
+            <button class="px-3 py-1 rounded-lg glass text-xs">✏️ แก้ไข</button>
+            <button class="px-3 py-1 rounded-lg glass text-xs text-slate-400">✕ ไม่ใช้</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 glass rounded-2xl px-3 py-2">
+        <button class="text-xl text-slate-400">😊</button>
+        <button class="text-xl text-slate-400">📎</button>
+        <input class="flex-1 bg-transparent outline-none text-sm placeholder:text-slate-400" placeholder="พิมพ์ข้อความ... (Enter เพื่อส่ง)">
+        <button class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 text-white grid place-items-center shadow-lg shadow-brand-500/30">➤</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- CONTEXT / AI PANEL -->
+  <aside class="hidden xl:flex flex-col w-80 shrink-0 glass-strong border-l border-white/40 dark:border-emerald-900/40 overflow-y-auto">
+    <!-- customer card -->
+    <div class="p-5 text-center border-b border-white/40 dark:border-emerald-900/30">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 grid place-items-center text-white text-2xl font-600 shadow-lg shadow-brand-500/30">บ</div>
+      <h3 class="font-600 text-slate-800 dark:text-white mt-2">ร้านบุญมาการช่าง</h3>
+      <p class="text-xs text-slate-400">ลูกค้าตั้งแต่ พ.ศ. 2567 · VIP</p>
+      <div class="flex justify-center gap-2 mt-3">
+        <button class="px-3 py-1.5 rounded-lg glass text-xs">📞 โทร</button>
+        <button class="px-3 py-1.5 rounded-lg glass text-xs">👤 Customer 360</button>
+      </div>
+    </div>
+
+    <!-- AI sentiment + case -->
+    <div class="p-4 space-y-3">
+      <div class="glass rounded-xl p-3">
+        <div class="text-[11px] text-slate-400 mb-1">😟 อารมณ์ลูกค้า (AI)</div>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 h-2 rounded-full bg-slate-200/60 dark:bg-slate-700/40"><div class="h-2 rounded-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:65%"></div></div>
+          <span class="text-xs font-600 text-rose-500">กังวล</span>
+        </div>
+      </div>
+
+      <div class="glass rounded-xl p-3">
+        <div class="text-[11px] text-slate-400 mb-1.5">🤖 AI สรุปเคสนี้</div>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">ลูกค้าโปรแกรมบัญชีเปิดไม่ได้ ขึ้น error · ตรวจพบ license หมดอายุ 28 มิ.ย. · แนะนำต่ออายุ + รีสตาร์ท · ระดับ: <b class="text-rose-500">เร่งด่วน</b></p>
+      </div>
+
+      <div class="glass rounded-xl p-3">
+        <div class="text-[11px] text-slate-400 mb-2">📋 ข้อมูลเคส</div>
+        <dl class="text-xs space-y-1.5">
+          <div class="flex justify-between"><dt class="text-slate-400">เลขเคส</dt><dd class="font-500">#TK-2569-0731</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">ช่องทาง</dt><dd class="font-500">🟢 LINE OA</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">Priority</dt><dd><span class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-600">High</span></dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">ผู้รับผิดชอบ</dt><dd class="font-500">คุณไพโรจน์</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-400">SLA</dt><dd class="font-500 text-rose-500">เหลือ 4 นาที</dd></div>
+        </dl>
+      </div>
+
+      <div class="glass rounded-xl p-3">
+        <div class="text-[11px] text-slate-400 mb-2">🕑 ประวัติล่าสุด</div>
+        <ul class="text-xs space-y-2 text-slate-500 dark:text-slate-400">
+          <li class="flex gap-2"><span class="text-brand-500">●</span> ซื้อ License เพิ่ม 2 user · 15 มี.ค. 69</li>
+          <li class="flex gap-2"><span class="text-brand-500">●</span> แจ้งปัญหาพิมพ์ใบเสร็จ (ปิดแล้ว) · 02 ก.พ. 69</li>
+          <li class="flex gap-2"><span class="text-brand-500">●</span> อบรมการใช้งาน · 10 ม.ค. 69</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-auto p-3 text-center text-[10px] text-slate-400 border-t border-white/40 dark:border-emerald-900/30">
+      AICRM — by <a href="https://www.youtube.com/c/BUGpairoj" target="_blank" class="text-brand-600 hover:underline">BUGpairoj</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const root=document.documentElement, tb=document.getElementById('themeBtn');
+  tb.onclick=()=>{root.classList.toggle('dark');tb.textContent=root.classList.contains('dark')?'☀️':'🌙';};
+  // make conversation items toggle active state
+  document.querySelectorAll('.conv').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.conv').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  }));
+</script>
+</body>
+</html>
